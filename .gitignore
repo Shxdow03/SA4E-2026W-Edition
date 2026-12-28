@@ -4,3 +4,5 @@ Thumbs.db
 .env.*
 !.env.example
 *.log
+.idea/*
+exercises/exercise-1/src/*/__pycache__/
