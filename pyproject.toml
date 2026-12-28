@@ -5,6 +5,9 @@ requires-python = ">=3.12"
 dependencies = [
     "langcodes>=3.5.2",
     "ollama>=0.6.5",
+    "openrouter>=1.3.356",
     "pydantic>=2.14.4",
+    "python-dotenv>=1.2.5",
+    "requests>=2.34.2",
     "uuid>=1.30",
 ]

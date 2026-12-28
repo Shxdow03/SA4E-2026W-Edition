@@ -1,22 +1,21 @@
 {
-  "targetLanguage": "de",
+  "targetLanguage": "en",
   "input": {
     "component": "FileInputChannel",
     "parameters": {
-      "source": "../Data/Input/"
+      "source": "Data/Input/"
     }
   },
   "output": {
     "component": "FileOutputChannel",
     "parameters": {
-      "target": "../Data/Output/"
+      "target": "Data/Output/"
     }
   },
   "llm": {
-    "component": "OllamaProxy",
+    "component": "OpenRouterProxy",
     "parameters": {
-      "endpoint": "http://localhost:11434",
-      "model": "llama3.1:8b"
+      "model": "meta-llama/llama-3.1-8b-instruct"
     }
   }
 }

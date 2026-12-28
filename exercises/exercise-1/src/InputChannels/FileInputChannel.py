@@ -1,10 +1,10 @@
 import os
-from pathlib import Path
 import json
+from Constants.constants import SRC_DIR
 
 class FileInputChannel:
     def __init__(self, source: str):
-        self.source = Path(source)
+        self.source = os.path.join(SRC_DIR, source)
 
     def get_content(self) -> list[dict]:
         contents = []
