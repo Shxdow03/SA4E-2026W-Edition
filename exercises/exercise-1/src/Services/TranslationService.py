@@ -27,23 +27,29 @@ class TranslationService:
             response = self.llm_proxy.send_request(content)
             self.output_channel.post_content(response)
 
-def test():
-    src_dir = Path(__file__).parent.parent
-    with open(os.path.join(src_dir, "Configuration", "configuration.json")) as f:
+
+def composition(config_file: Path | str) -> tuple[LLMProxy, InputChannel, OutputChannel]:
+    with open(config_file, "r") as f:
         config = json.load(f)
-    print(1)
-    llm_module = importlib.import_module("Proxies.OpenRouterProxy")
+
+    llm_module = importlib.import_module(f"Proxies.{config["llm"]["component"]}")
     llm_class = getattr(llm_module, config["llm"]["component"])
     llm_proxy = llm_class(target_language=config["targetLanguage"], **config["llm"]["parameters"])
 
-    input_module = importlib.import_module("InputChannels.FileInputChannel")
+    input_module = importlib.import_module(f"InputChannels.{config["input"]["component"]}")
     input_class = getattr(input_module, config["input"]["component"])
     input_channel = input_class(**config["input"]["parameters"])
 
-    output_module = importlib.import_module("OutputChannels.FileOutputChannel")
+    output_module = importlib.import_module(f"OutputChannels.{config["output"]["component"]}")
     output_class = getattr(output_module, config["output"]["component"])
     output_channel = output_class(**config["output"]["parameters"])
 
+    return llm_proxy, input_channel, output_channel
+
+
+def test():
+    config_path = os.path.join(SRC_DIR, "Configuration", "configuration.json")
+    llm_proxy, input_channel, output_channel = composition(config_path)
     translation_service = TranslationService(llm_proxy, input_channel, output_channel)
     translation_service.run()
 

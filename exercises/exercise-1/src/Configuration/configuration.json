@@ -7,15 +7,13 @@
     }
   },
   "output": {
-    "component": "FileOutputChannel",
+    "component": "ZeroMQOutputChannel",
     "parameters": {
-      "target": "Data/Output/"
+      "target": "tcp://127.0.0.1:5558"
     }
   },
   "llm": {
-    "component": "OpenRouterProxy",
-    "parameters": {
-      "model": "meta-llama/llama-3.1-8b-instruct"
-    }
+    "component": "OllamaProxy",
+    "parameters": {}
   }
 }
