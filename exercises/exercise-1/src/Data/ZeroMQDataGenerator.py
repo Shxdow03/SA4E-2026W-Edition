@@ -9,7 +9,8 @@ class ZeroMQDataGenerator(DataGenerator):
     def generate_data(self) -> None:
         content = self.get_content()
         context = zmq.Context()
-        producer = context.socket(zmq.PUSH)
-        producer.bind(self.url)
-        producer.send_json(content)
-        producer.close()
+        push = context.socket(zmq.PUSH)
+        push.setsockopt(zmq.SNDTIMEO, 5000)
+        push.bind(self.url)
+        push.send_json(content)
+        push.close()

@@ -7,10 +7,16 @@ class ZeroMQOutputChannel:
 
     def post_content(self, content: dict) -> None:
         context = zmq.Context()
-        producer = context.socket(zmq.PUB)
-        producer.bind(self.target)
-        producer.send_json(content)
-        print("Sent data successfully!")
-        print("="*20)
-        print(json.dumps(content, indent=4))
-        print("="*20)
+        push = context.socket(zmq.PUSH)
+        push.setsockopt(zmq.SNDTIMEO, 5000)
+        try:
+            push.bind(self.target)
+            push.send_json(content)
+            print("Sent data successfully!")
+            print("="*20)
+            print(json.dumps(content, indent=4))
+            print("="*20)
+        except zmq.error.Again as e:
+            print(f"Timeout was reached: {e}")
+
+        push.close()

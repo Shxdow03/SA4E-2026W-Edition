@@ -6,8 +6,8 @@ class ZeroMQInputChannel:
 
     def get_content(self) -> dict:
         context = zmq.Context()
-        receiver = context.socket(zmq.PULL)
-        receiver.connect(self.source)
-        content = receiver.recv_json()
-        receiver.close()
+        pull = context.socket(zmq.PULL)
+        pull.connect(self.source)
+        content = pull.recv_json()
+        pull.close()
         return content
