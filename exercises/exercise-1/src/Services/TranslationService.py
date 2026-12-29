@@ -1,4 +1,5 @@
 import importlib
+from pathlib import Path
 from dotenv import load_dotenv
 from threading import Thread
 from Composites.DataGenerator import DataGenerator
@@ -53,8 +54,8 @@ class TranslationService:
         self.output_channel.post_content(response)
 
 
-def composition(generate_data: bool) -> tuple[LLMProxy, InputChannel, OutputChannel, str, Optional[DataGenerator]]:
-    config_path = os.getenv("CONFIG_PATH", os.path.join(SRC_DIR, "Configuration", "configuration.json"))
+def composition(generate_data: bool=True, config_file: str | Path=os.path.join(SRC_DIR, "Configuration", "configuration.json")) -> tuple[LLMProxy, InputChannel, OutputChannel, str, Optional[DataGenerator]]:
+    config_path = os.getenv("CONFIG_PATH", config_file)
     with open(config_path, "r") as f:
         config = json.load(f)
 

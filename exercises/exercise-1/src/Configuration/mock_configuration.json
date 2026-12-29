@@ -1,0 +1,27 @@
+{
+  "targetLanguage": "en",
+  "data": {
+    "component": "ZeroMQDataGenerator",
+    "parameters": {
+      "text": "Der frühe Vogel fängt den Wurm.",
+      "language": "de",
+      "url": "tcp://127.0.0.1:5558"
+    }
+  },
+  "input": {
+    "component": "ZeroMQInputChannel",
+    "parameters": {
+      "source": "tcp://127.0.0.1:5558"
+    }
+  },
+  "output": {
+    "component": "ZeroMQOutputChannel",
+    "parameters": {
+      "target": "tcp://127.0.0.1:5559"
+    }
+  },
+  "llm": {
+    "component": "MockLLMProxy",
+    "parameters": {}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "targetLanguage": "en",
+  "input": {
+    "component": "ZeroMQInputChannel",
+    "parameters": {
+      "source": "tcp://127.0.0.1:5560"
+    }
+  },
+  "output": {
+    "component": "FileOutputChannel",
+    "parameters": {
+      "target": "Data/Output/"
+    }
+  },
+  "llm": {
+    "component": "OllamaProxy",
+    "parameters": {
+      "model": "llama3.2:latest",
+      "temperature": 0.3
+    }
+  }
+}

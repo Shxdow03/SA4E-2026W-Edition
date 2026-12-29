@@ -1,0 +1,19 @@
+{
+  "targetLanguage": "ja",
+  "input": {
+    "component": "FileInputChannel",
+    "parameters": {
+      "source": "Data/Input/"
+    }
+  },
+  "output": {
+    "component": "ZeroMQOutputChannel",
+    "parameters": {
+      "target": "tcp://127.0.0.1:5559"
+    }
+  },
+  "llm": {
+    "component": "OllamaProxy",
+    "parameters": {}
+  }
+}
