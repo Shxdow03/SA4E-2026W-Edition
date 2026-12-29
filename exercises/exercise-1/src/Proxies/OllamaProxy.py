@@ -4,13 +4,11 @@ import os
 class OllamaProxy:
     def __init__(
         self,
-        target_language: str,
         model: str = "llama3.1:8b",
         endpoint: str = "http://localhost:11434/",
         temperature: float = 0.0,
         api_key: str | None = os.getenv("OLLAMA_KEY", None),
     ) -> None:
-        self.target_language = target_language
         self.model = model
         self.endpoint = endpoint
         self.temperature = temperature
@@ -24,16 +22,9 @@ class OllamaProxy:
 
         return client
 
-    def send_request(self, content: dict) -> dict:
+    def send_request(self, messages: list[dict]) -> str:
         client = self.get_instance()
-        messages = [
-            {
-                "role": "user",
-                "content": f"""Your task is to translate the following text as precisely as possible from the source language into the target language. Provide only the translated text as output, no formatting or explanations!:
-{content["language"]} => {content["text"]}
-{self.target_language} => """
-            }
-        ]
+
         response = client.chat(
             model=self.model,
             messages=messages,
@@ -41,12 +32,6 @@ class OllamaProxy:
             options={"temperature": self.temperature}
         )
 
-        response_object = {
-            "id": content["id"],
-            "language": self.target_language,
-            "text": response["message"]["content"],
-        }
-
-        return response_object
+        return response["message"]["content"]
 
 

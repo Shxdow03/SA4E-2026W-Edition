@@ -2,9 +2,6 @@ from typing import Protocol
 
 class LLMProxy(Protocol):
     model: str
-    temperature: float
-    endpoint: str | None
-    target_language: str
     api_key: str | None
-    def send_request(self, content: dict) -> dict: ...
+    def send_request(self, messages: list[dict]) -> str: ...
     def get_instance(self): ...
