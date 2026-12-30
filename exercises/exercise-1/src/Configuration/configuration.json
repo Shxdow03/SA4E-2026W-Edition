@@ -1,23 +1,24 @@
 {
   "targetLanguage": "en",
   "data": {
-    "component": "ZeroMQDataGenerator",
+    "generate_data": true,
+    "component": "FileDataGenerator",
     "parameters": {
-      "text": "Der frühe Vogel fängt den Wurm.",
+      "text": "Wer zuletzt lacht, lacht am besten.",
       "language": "de",
-      "url": "tcp://127.0.0.1:5558"
+      "path": "Data/Input/"
     }
   },
   "input": {
-    "component": "ZeroMQInputChannel",
+    "component": "FileInputChannel",
     "parameters": {
-      "source": "tcp://127.0.0.1:5558"
+      "source": "Data/Input/"
     }
   },
   "output": {
     "component": "ZeroMQOutputChannel",
     "parameters": {
-      "target": "tcp://127.0.0.1:5559"
+      "target": "tcp://127.0.0.1:5571"
     }
   },
   "llm": {

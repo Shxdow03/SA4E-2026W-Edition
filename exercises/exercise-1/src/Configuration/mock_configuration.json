@@ -2,22 +2,23 @@
   "targetLanguage": "en",
   "data": {
     "component": "ZeroMQDataGenerator",
+    "generate_data": true,
     "parameters": {
       "text": "Der frühe Vogel fängt den Wurm.",
       "language": "de",
-      "url": "tcp://127.0.0.1:5558"
+      "url": "tcp://127.0.0.1:5570"
     }
   },
   "input": {
     "component": "ZeroMQInputChannel",
     "parameters": {
-      "source": "tcp://127.0.0.1:5558"
+      "source": "tcp://127.0.0.1:5570"
     }
   },
   "output": {
     "component": "ZeroMQOutputChannel",
     "parameters": {
-      "target": "tcp://127.0.0.1:5559"
+      "target": "tcp://127.0.0.1:5571"
     }
   },
   "llm": {

@@ -7,7 +7,9 @@ class FileOutputChannel:
         self.target = os.path.join(SRC_DIR, target)
 
     def post_content(self, content: dict) -> None:
+        if not os.path.exists(self.target):
+            os.mkdir(self.target)
         language_tag = content["language"]
         _id = content["id"]
         with open(os.path.join(self.target, f"{_id}-{language_tag}.json"), "w", encoding="utf-8") as file:
-            json.dump(content, file, indent=4, ensure_ascii=False)
+            json.dump(content, file, indent=2, ensure_ascii=False)

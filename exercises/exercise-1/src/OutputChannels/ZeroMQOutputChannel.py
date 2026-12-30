@@ -14,12 +14,12 @@ class ZeroMQOutputChannel:
             push.send_json(content)
             print("Sent data successfully!")
             print("="*20)
-            print(json.dumps(content, indent=4, ensure_ascii=False))
+            print(json.dumps(content, indent=2, ensure_ascii=False))
             print("="*20)
         except zmq.error.Again as e:
             print(f"Timeout was reached: {e}")
             print("=" * 20)
-            print(json.dumps(content, indent=4, ensure_ascii=False))
+            print(json.dumps(content, indent=2, ensure_ascii=False))
             print("=" * 20)
 
         push.close()

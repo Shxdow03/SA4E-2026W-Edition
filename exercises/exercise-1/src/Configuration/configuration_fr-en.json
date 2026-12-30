@@ -1,5 +1,8 @@
 {
   "targetLanguage": "en",
+  "data": {
+    "generate_data": false
+  },
   "input": {
     "component": "ZeroMQInputChannel",
     "parameters": {
@@ -9,7 +12,7 @@
   "output": {
     "component": "FileOutputChannel",
     "parameters": {
-      "target": "Data/Output/"
+      "target": "Data/Output/Experiment/"
     }
   },
   "llm": {

@@ -1,5 +1,8 @@
 {
   "targetLanguage": "fr",
+  "data": {
+    "generate_data": false
+  },
   "input": {
     "component": "ZeroMQInputChannel",
     "parameters": {

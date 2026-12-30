@@ -54,8 +54,10 @@ class TranslationService:
         self.output_channel.post_content(response)
 
 
-def composition(generate_data: bool=True, config_file: str | Path=os.path.join(SRC_DIR, "Configuration", "configuration.json")) -> tuple[LLMProxy, InputChannel, OutputChannel, str, Optional[DataGenerator]]:
-    config_path = os.getenv("CONFIG_PATH", config_file)
+def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputChannel, OutputChannel, str, Optional[DataGenerator]]:
+    if not config_path:
+        config_path = os.getenv("CONFIG_PATH", os.path.join(SRC_DIR, "Configuration", "configuration.json"))
+
     with open(config_path, "r") as f:
         config = json.load(f)
 
@@ -72,7 +74,7 @@ def composition(generate_data: bool=True, config_file: str | Path=os.path.join(S
     output_channel = output_class(**config["output"]["parameters"])
 
     data_channel = None
-    if generate_data:
+    if config["data"]["generate_data"]:
         data_module = importlib.import_module(f"Data.{config["data"]["component"]}")
         data_class = getattr(data_module, config["data"]["component"])
         data_channel = data_class(**config["data"]["parameters"])
@@ -81,7 +83,7 @@ def composition(generate_data: bool=True, config_file: str | Path=os.path.join(S
 
 
 def test():
-    llm_proxy, input_channel, output_channel, target_language, data_channel = composition(True)
+    llm_proxy, input_channel, output_channel, target_language, data_channel = composition()
     translation_service = TranslationService(llm_proxy, input_channel, output_channel, data_channel, target_language)
     translation_service.run()
 
