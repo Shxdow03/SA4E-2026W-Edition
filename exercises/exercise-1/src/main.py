@@ -1,4 +1,3 @@
-from Services import TranslationService
 from Pipeline import Pipeline
 
 def main():

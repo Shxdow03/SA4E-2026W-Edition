@@ -1,4 +1,4 @@
-from Constants.constants import SRC_DIR, INPUT_EXPERIMENT_DIR
+from Constants.constants import SRC_DIR
 import os
 from threading import Thread
 from Services import TranslationService
@@ -24,17 +24,11 @@ class Pipeline:
 
 
 def experiment():
-    languages = ["en", "ja", "fr", "en"]
-    pipeline = Pipeline(INPUT_EXPERIMENT_DIR, *languages)
-    pipeline.run()
-
-
-def test():
-    languages = ["en", "ja", "fr", "en"]
+    languages = ["de", "en", "ja", "fr", "de"]
     config_dir = os.path.join(SRC_DIR, 'Configuration')
     pipeline = Pipeline(config_dir, *languages)
     pipeline.run()
 
 
 if __name__ == "__main__":
-    test()
+    experiment()

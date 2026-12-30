@@ -1,0 +1,5 @@
+{
+  "id": "9f3ea6f3-3a08-4bf9-86db-449fd2ffa169",
+  "language": "de",
+  "text": "Ein Router verbindet mehrere Netzwerke mit unterschiedlichen Protokollen und Architekturen. Ein Router befindet sich häufig an den Außengrenzen eines Netzwerks, um es mit dem Internet oder einem anderen, größeren Netzwerk zu verbinden.\nÜber die Routing-Tabelle entscheidet ein Router, welchen Weg ein Datenpaket nimmt. Es handelt sich dabei um ein dynamisches Verfahren, das Ausfälle und Engpässe ohne den Eingriff eines Administrators berücksichtigen kann.\nEin Router hat mindestens zwei Netzwerkanschlüsse. Er arbeitet auf der Vermittlungsschicht (Schicht 3) des OSI-Schichtenmodells."
+}

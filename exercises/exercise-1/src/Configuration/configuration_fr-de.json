@@ -1,18 +1,20 @@
 {
-  "targetLanguage": "en",
+  "targetLanguage": "de",
   "data": {
     "generate_data": false
   },
   "input": {
-    "component": "ZeroMQInputChannel",
+    "component": "FileInputChannel",
     "parameters": {
-      "source": "tcp://127.0.0.1:5560"
+      "source": "Data/Input/Experiment/tmp/ja-fr/",
+      "_id": "TMP1"
     }
   },
   "output": {
     "component": "FileOutputChannel",
     "parameters": {
-      "target": "Data/Output/Experiment/"
+      "target": "Data/Output/Experiment/",
+      "_id": "Exp7"
     }
   },
   "llm": {

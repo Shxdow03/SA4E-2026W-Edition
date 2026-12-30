@@ -1,0 +1,33 @@
+{
+  "targetLanguage": "en",
+  "data": {
+    "generate_data": true,
+    "component": "FileDataGenerator",
+    "parameters": {
+      "text": "Da wird ja der Hund in der Pfanne verrückt.",
+      "language": "de",
+      "path": "Data/Input/Experiment/",
+      "_id": "Exp7"
+    }
+  },
+  "input": {
+    "component": "FileInputChannel",
+    "parameters": {
+      "source": "Data/Input/Experiment/",
+      "_id": "Exp7"
+    }
+  },
+  "output": {
+    "component": "ZeroMQOutputChannel",
+    "parameters": {
+      "target": "tcp://127.0.0.1:5560"
+    }
+  },
+  "llm": {
+    "component": "OllamaProxy",
+    "parameters": {
+      "model": "llama3.1:8b",
+      "temperature": 0.1
+    }
+  }
+}

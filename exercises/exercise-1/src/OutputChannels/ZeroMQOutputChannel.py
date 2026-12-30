@@ -8,7 +8,7 @@ class ZeroMQOutputChannel:
     def post_content(self, content: dict) -> None:
         context = zmq.Context()
         push = context.socket(zmq.PUSH)
-        push.setsockopt(zmq.SNDTIMEO, 10000)
+        push.setsockopt(zmq.SNDTIMEO, 5000)
         try:
             push.bind(self.target)
             push.send_json(content)

@@ -1,24 +1,18 @@
 {
   "targetLanguage": "ja",
   "data": {
-    "generate_data": true,
-    "component": "FileDataGenerator",
-    "parameters": {
-      "text": "Wer zuletzt lacht, lacht am besten.",
-      "language": "de",
-      "path": "Data/Input/Experiment/"
-    }
+    "generate_data": false
   },
   "input": {
-    "component": "FileInputChannel",
+    "component": "ZeroMQInputChannel",
     "parameters": {
-      "source": "Data/Input/Experiment/"
+      "source": "tcp://127.0.0.1:5560"
     }
   },
   "output": {
     "component": "ZeroMQOutputChannel",
     "parameters": {
-      "target": "tcp://127.0.0.1:5559"
+      "target": "tcp://127.0.0.1:5561"
     }
   },
   "llm": {

@@ -1,0 +1,5 @@
+{
+  "id": "9f3ea6f3-3a08-4bf9-86db-449fd2ffa169",
+  "language": "de",
+  "text": "Les routeurs connecten mehrere Netzwerke mit unterschiedlichen Protokollen und Architekturen. Routeurs werden oft an der Peripherie der Netzwerke platziert, um sich an das Internet oder andere wichtige Netzwerke anzuschließen.\n\nRouteurs bestimmen den Pfad der Datenpakete mithilfe von Routetabellen. Dieser Prozess kann Pannen und Verkehrskonflikte berücksichtigen, ohne dass der Administrator eingreift.\n\nEin Router besitzt mindestens zwei Netzwerkverbindungen. Routeurs arbeiten an der Netzwerk-Schicht (Schicht 3) des OSI-Modells."
+}
