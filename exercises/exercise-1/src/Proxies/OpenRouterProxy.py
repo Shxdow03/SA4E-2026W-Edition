@@ -1,5 +1,7 @@
 from openrouter import OpenRouter
 import os
+import glob
+from Constants.constants import INPUT_DIR
 
 
 class OpenRouterProxy:
@@ -12,6 +14,14 @@ class OpenRouterProxy:
         self.model = model
         self.temperature = temperature
         self.api_key = api_key
+
+    def cleanup(self, **parameters) -> None:
+        file_convention = f"{parameters["_uuid"]}*"
+        source_files = glob.glob(os.path.join(INPUT_DIR, "**", file_convention), recursive=True)
+        for file in source_files:
+            print(f"An error occured while trying to process the file with id {parameters["_uuid"]}.")
+            print(f"Deleting {file} from source directory...")
+            os.remove(file)
 
     def get_instance(self) -> OpenRouter:
         return OpenRouter(api_key=self.api_key)

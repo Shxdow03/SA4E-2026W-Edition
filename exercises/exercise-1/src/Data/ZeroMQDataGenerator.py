@@ -1,15 +1,28 @@
-from Composites.DataGenerator import DataGenerator
 import zmq
 import json
 from Validation.Error import error
 from Validation.Validation import Content
+import uuid
 
 
-class ZeroMQDataGenerator(DataGenerator):
+class ZeroMQDataGenerator:
     def __init__(self, text: str, language: str, url: str, timeout_value: int=5) -> None:
         self.url = url
         self.timeout_value = timeout_value * 1000
-        super().__init__(text, language)
+        self.language = language
+        self.text = text
+
+    def cleanup(self, **parameters) -> None:
+        pass
+
+    def get_content(self) -> dict:
+        _id = uuid.uuid4()
+        content = {
+            "id": str(_id),
+            "language": self.language,
+            "text": self.text,
+        }
+        return content
 
     def generate_data(self) -> None:
         try:

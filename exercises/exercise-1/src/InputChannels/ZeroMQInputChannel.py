@@ -9,6 +9,9 @@ class ZeroMQInputChannel:
         self.source = source
         self.timeout_value = timeout_value * 1000
 
+    def cleanup(self, **parameters) -> None:
+        pass
+
     def get_content(self) -> dict:
         try:
             current_attr = "language"

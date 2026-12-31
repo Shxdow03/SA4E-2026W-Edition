@@ -14,6 +14,14 @@ class ZeroMQOutputChannel:
         self.target = target
         self.timeout_value = timeout_value * 1000
 
+    def cleanup(self, **parameters) -> None:
+        file_convention = f"{parameters["_uuid"]}*"
+        source_files = glob.glob(os.path.join(INPUT_DIR, "**", file_convention), recursive=True)
+        for file in source_files:
+            print(f"An error occured while trying to process file with id {parameters["_uuid"]}.")
+            print(f"Deleting {file} from source directory...")
+            os.remove(file)
+
     def post_content(self, content: dict) -> None:
         try:
             current_attr = "language"
@@ -56,11 +64,6 @@ class ZeroMQOutputChannel:
                     params["timeout"] = self.timeout_value / 1000
                     params["content"] = content
 
-                file_convention = f"{content["id"]}*"
-                source_files = glob.glob(os.path.join(INPUT_DIR, "**", file_convention), recursive=True)
-                for file in source_files:
-                    print(f"An error occured while trying to process file with id {content["id"]}.")
-                    print(f"Deleting {file} from source directory...")
-                    os.remove(file)
+                self.cleanup(_uuid=content["id"])
 
             error(type(e).__name__, str(e), __file__, **params)

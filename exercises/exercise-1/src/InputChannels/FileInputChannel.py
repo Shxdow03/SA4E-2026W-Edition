@@ -15,6 +15,11 @@ class FileInputChannel:
         self._id = _id
         self.timeout_value = timeout_value
 
+    def cleanup(self, **parameters) -> None:
+        print(f"An error occured while trying to process the file {parameters["run_file"]}")
+        print("Removing file...")
+        os.remove(parameters["run_file"])
+
     def get_content(self) -> dict:
         try:
             start_time = time.time()
@@ -71,9 +76,7 @@ class FileInputChannel:
                 params["attribute"] = current_attr
 
             if run_file:
-                print(f"An error occured while trying to process the file {run_file}")
-                print("Removing file...")
-                os.remove(run_file)
+                self.cleanup(run_file=run_file)
 
             error(type(e).__name__, str(e), __file__, **params)
 

@@ -1,4 +1,3 @@
-from Composites.DataGenerator import DataGenerator
 from pathlib import Path
 import json
 import os
@@ -6,13 +5,32 @@ from Constants.constants import SRC_DIR
 import glob
 from Validation.Error import error
 from Validation.Validation import Content
+import uuid
 
 
-class FileDataGenerator(DataGenerator):
+class FileDataGenerator:
     def __init__(self, text: str, language: str, path: str | Path, _id: str) -> None:
         self.path = Path(os.path.join(SRC_DIR, path))
         self._id = _id
-        super().__init__(text, language)
+        self.language = language
+        self.text = text
+
+    def get_content(self) -> dict:
+        _id = uuid.uuid4()
+        content = {
+            "id": str(_id),
+            "language": self.language,
+            "text": self.text,
+        }
+        return content
+
+    def cleanup(self, **parameters) -> None:
+        file_convention = f"{parameters["_uuid"]}*"
+        target_files = glob.glob(os.path.join(self.path, file_convention))
+        for file in target_files:
+            print(f"An error occured while trying to process the file with id {parameters["_uuid"]}.")
+            print(f"Deleting {file} from target directory...")
+            os.remove(file)
 
     def generate_data(self) -> None:
         try:
@@ -33,11 +51,6 @@ class FileDataGenerator(DataGenerator):
         except Exception as e:
             params = {}
             if _uuid:
-                file_convention = f"{_uuid}*"
-                target_files = glob.glob(os.path.join(self.path, file_convention))
-                for file in target_files:
-                    print(f"An error occured while trying to process the file with id {_uuid}.")
-                    print(f"Deleting {file} from target directory...")
-                    os.remove(file)
+                cleanup(_uuid=_uuid)
 
             error(type(e).__name__, str(e), __file__, **params)

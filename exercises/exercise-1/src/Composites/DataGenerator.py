@@ -1,20 +1,9 @@
-from abc import ABC, abstractmethod
-import uuid
+from typing import Protocol
 
-class DataGenerator(ABC):
-    def __init__(self, text: str, language: str) -> None:
-        self.text = text
-        self.language = language
 
-    def get_content(self) -> dict:
-        _id = uuid.uuid4()
-        content = {
-            "id": str(_id),
-            "language": self.language,
-            "text": self.text,
-        }
-        return content
-
-    @abstractmethod
-    def generate_data(self) -> None:
-        """Generates data for various input channels"""
+class DataGenerator(Protocol):
+    text: str
+    language: str
+    def get_content(self) -> dict: ...
+    def generate_data(self) -> None: ...
+    def cleanup(self, **parameters) -> None: ...

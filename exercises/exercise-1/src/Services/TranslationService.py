@@ -51,12 +51,7 @@ class TranslationService:
 
         except Exception as e:
             params = {}
-            file_convention = f"{content["id"]}*"
-            source_files = glob.glob(os.path.join(INPUT_DIR, "**", file_convention), recursive=True)
-            for file in source_files:
-                print(f"An error occured while trying to process the file with id {content["id"]}.")
-                print(f"Deleting {file} from source directory...")
-                os.remove(file)
+            self.llm_proxy.cleanup()
             error(type(e).__name__, str(e), inspect.getfile(self.llm_proxy.__class__), **params)
 
     def run(self):
