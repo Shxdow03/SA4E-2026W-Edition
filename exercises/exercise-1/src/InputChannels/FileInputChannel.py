@@ -14,17 +14,20 @@ class FileInputChannel:
         self.source = Path(os.path.join(SRC_DIR, source))
         self._id = _id
         self.timeout_value = timeout_value
+        self._current_file = None
 
-    def cleanup(self, **parameters) -> None:
-        print(f"An error occured while trying to process the file {parameters["run_file"]}")
-        print("Removing file...")
-        os.remove(parameters["run_file"])
+    def cleanup(self) -> None:
+        if self._current_file and os.path.exists(self._current_file):
+            print(f"An error occured while trying to process the file {self._current_file}")
+            print("Removing file...")
+            os.remove(self._current_file)
+            self._current_file = None
 
     def get_content(self) -> dict:
         try:
+            run_file = None
             start_time = time.time()
             current_attr = "language"
-            run_file = None
 
             dir_exists = os.path.exists(self.source)
             while not dir_exists:
@@ -40,6 +43,7 @@ class FileInputChannel:
                 files = glob.glob(os.path.join(self.source, file_convention))
                 if files:
                     run_file = files[0]
+                    self._current_file = run_file
 
                 if (time.time()-start_time) > self.timeout_value:
                     raise TimeoutError(f"Wait exceeded {self.timeout_value} seconds.")
@@ -76,7 +80,7 @@ class FileInputChannel:
                 params["attribute"] = current_attr
 
             if run_file:
-                self.cleanup(run_file=run_file)
+                self.cleanup()
 
             error(type(e).__name__, str(e), __file__, **params)
 

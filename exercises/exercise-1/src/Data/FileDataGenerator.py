@@ -25,10 +25,10 @@ class FileDataGenerator:
         return content
 
     def cleanup(self, **parameters) -> None:
-        file_convention = f"{parameters["_uuid"]}*"
+        file_convention = f"{parameters["id"]}*"
         target_files = glob.glob(os.path.join(self.path, file_convention))
         for file in target_files:
-            print(f"An error occured while trying to process the file with id {parameters["_uuid"]}.")
+            print(f"An error occured while trying to process the file with id {parameters["id"]}.")
             print(f"Deleting {file} from target directory...")
             os.remove(file)
 
@@ -37,6 +37,7 @@ class FileDataGenerator:
             _uuid = None
             if not os.path.exists(self.path):
                 os.makedirs(self.path)
+
             content = self.get_content()
             Content.model_validate_json(json.dumps(content))
             _uuid = content["id"]
@@ -51,6 +52,6 @@ class FileDataGenerator:
         except Exception as e:
             params = {}
             if _uuid:
-                cleanup(_uuid=_uuid)
+                self.cleanup(**content)
 
             error(type(e).__name__, str(e), __file__, **params)

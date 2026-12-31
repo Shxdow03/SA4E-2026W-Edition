@@ -18,9 +18,10 @@
     }
   },
   "output": {
-    "component": "ZeroMQOutputChannel",
+    "component": "FileOutputChannel",
     "parameters": {
-      "target": "tcp://127.0.0.1:5571"
+      "target": "Data/Output/",
+      "_id": "Test"
     }
   },
   "llm": {

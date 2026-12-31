@@ -16,7 +16,7 @@ class Validation:
 
     @staticmethod
     def validate_content(text: str):
-        if text.strip() == "":
+        if text.strip() == "" or text.strip() == "None":
             return False
         if text.isdigit():
             return False

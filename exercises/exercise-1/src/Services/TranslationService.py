@@ -13,6 +13,9 @@ from typing import Optional
 from Constants.constants import SRC_DIR, INPUT_DIR
 from Validation.Error import error
 import inspect
+
+from Validation.Validation import Validation
+
 load_dotenv(os.path.join(SRC_DIR, ".env"))
 
 
@@ -47,21 +50,32 @@ class TranslationService:
                 "language": self.target_language,
                 "text": self.llm_proxy.send_request(messages),
             }
+
+            valid_text = Validation.validate_content(response_object["text"])
+            if not valid_text:
+                raise ValueError(
+                    f"""Given Text doesn't contain valid text: {content["text"]}"""
+                )
+
             return response_object
 
         except Exception as e:
             params = {}
-            self.llm_proxy.cleanup()
+            if type(e) == ValueError:
+                params["attribute"] = "text"
             error(type(e).__name__, str(e), inspect.getfile(self.llm_proxy.__class__), **params)
 
     def run(self):
         if self.data_generator:
             proc = multiprocessing.Process(target=self.data_generator.generate_data)
             proc.start()
-
         content = self.input_channel.get_content()
-        response = self.process(content)
-        self.output_channel.post_content(response)
+        try:
+            response = self.process(content)
+            self.output_channel.post_content(response)
+        except SystemExit:
+            self.input_channel.cleanup()
+            raise
 
 
 def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputChannel, OutputChannel, str, Optional[DataGenerator]]:
@@ -93,9 +107,14 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
         current_class = output_class
         output_channel = current_class(**config["output"]["parameters"])
 
+        current_entity = "Target Language"
+        valid_tag = Validation.validate_langcode(config["targetLanguage"])
+        if not valid_tag:
+            raise ValueError("Provided target language is not valid according to BCP 47.")
+
         data_channel = None
         current_entity = "Data Channel"
-        if config["data"].get("generate_data", False): # Defaulting to no data generation
+        if config.get("data", {}).get("generate_data", False): # Defaulting to no data generation
             current_component = config["data"]["component"]
             data_module = importlib.import_module(f"Data.{current_component}")
             data_class = getattr(data_module, current_component)
@@ -110,6 +129,8 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
             params["component"] = current_component
         if type(e) == TypeError:
             params["signature"] = current_class.__init__
+        if type(e) == ValueError:
+            params["attribute"] = "targetLanguage"
 
         params["entity"] = current_entity
 
