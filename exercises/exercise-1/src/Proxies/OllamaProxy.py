@@ -1,6 +1,7 @@
 from ollama import Client
 import os
 
+
 class OllamaProxy:
     def __init__(
         self,

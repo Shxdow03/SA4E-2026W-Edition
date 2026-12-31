@@ -2,6 +2,7 @@ import sys
 import inspect
 import json
 
+
 def error(error_class: str, message: str, error_file: str, **parameters):
     try:
         match error_class:
@@ -37,6 +38,7 @@ def error(error_class: str, message: str, error_file: str, **parameters):
                 print("Aborting to avoid infinite loop.")
             case _:
                 print(f"Not identified error type {error_class} has occured.")
+
     finally:
         print(f"Error: {message}")
         print(f"Trace: Error occured in file {error_file}.")

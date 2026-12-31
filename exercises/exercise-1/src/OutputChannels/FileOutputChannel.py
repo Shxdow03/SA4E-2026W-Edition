@@ -5,6 +5,7 @@ from Validation.Error import error
 from Validation.Validation import Content, Validation
 import glob
 
+
 class FileOutputChannel:
     def __init__(self, target: str, _id: str):
         self.target = os.path.join(SRC_DIR, target)

@@ -3,6 +3,7 @@ from Validation.Error import error
 from Validation.Validation import Content, Validation
 import json
 
+
 class ZeroMQInputChannel:
     def __init__(self, source: str, timeout_value: int=20):
         self.source = source

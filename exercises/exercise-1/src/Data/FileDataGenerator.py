@@ -4,7 +4,6 @@ import json
 import os
 from Constants.constants import SRC_DIR
 import glob
-
 from Validation.Error import error
 from Validation.Validation import Content
 

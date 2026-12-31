@@ -1,12 +1,13 @@
 import langcodes
 from pydantic import BaseModel
 import uuid
-import re
+
 
 class Content(BaseModel):
     id: str
     text: str
     language: str
+
 
 class Validation:
     @staticmethod

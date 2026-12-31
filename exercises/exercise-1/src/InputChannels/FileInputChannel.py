@@ -1,6 +1,5 @@
 import os
 import json
-from pydantic import ValidationError
 from Validation.Validation import Content, Validation
 from Constants.constants import SRC_DIR, OUTPUT_DIR, INPUT_DIR, INPUT_EXPERIMENT_DIR, OUTPUT_EXPERIMENT_DIR
 import time
@@ -8,7 +7,6 @@ import shutil
 from pathlib import Path
 import glob
 from Validation.Error import error
-
 
 
 class FileInputChannel:
