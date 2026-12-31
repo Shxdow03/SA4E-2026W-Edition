@@ -13,6 +13,7 @@ class FileOutputChannel:
     def post_content(self, content: dict) -> None:
         try:
             current_attr = "language"
+            _uuid = None
 
             Content.model_validate_json(json.dumps(content))
 
@@ -48,17 +49,18 @@ class FileOutputChannel:
 
         except Exception as e:
             params = {}
-            file_convention = f"{_uuid}*"
-            target_files = glob.glob(os.path.join(self.target, file_convention))
-            for file in target_files:
-                print(f"An error occured while trying to process the file with id {_uuid}.")
-                print(f"Deleting {file} from target directory...")
-                os.remove(file)
+            if _uuid:
+                file_convention = f"{_uuid}*"
+                target_files = glob.glob(os.path.join(self.target, file_convention))
+                for file in target_files:
+                    print(f"An error occured while trying to process the file with id {_uuid}.")
+                    print(f"Deleting {file} from target directory...")
+                    os.remove(file)
 
-            source_files = glob.glob(os.path.join(INPUT_DIR, "**", file_convention), recursive=True)
-            for file in source_files:
-                print(f"An error occured while trying to process file with id {_uuid}.")
-                print(f"Deleting {file} from source directory...")
-                os.remove(file)
+                source_files = glob.glob(os.path.join(INPUT_DIR, "**", file_convention), recursive=True)
+                for file in source_files:
+                    print(f"An error occured while trying to process file with id {_uuid}.")
+                    print(f"Deleting {file} from source directory...")
+                    os.remove(file)
 
             error(type(e).__name__, str(e), __file__, **params)

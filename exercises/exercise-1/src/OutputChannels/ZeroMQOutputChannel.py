@@ -10,9 +10,9 @@ import os
 
 
 class ZeroMQOutputChannel:
-    def __init__(self, target: str, timeout_value: int=5000):
+    def __init__(self, target: str, timeout_value: int=5):
         self.target = target
-        self.timeout_value = timeout_value
+        self.timeout_value = timeout_value * 1000
 
     def post_content(self, content: dict) -> None:
         try:

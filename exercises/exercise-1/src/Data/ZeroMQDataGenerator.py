@@ -6,9 +6,9 @@ from Validation.Validation import Content
 
 
 class ZeroMQDataGenerator(DataGenerator):
-    def __init__(self, text: str, language: str, url: str, timeout_value: int=5000) -> None:
+    def __init__(self, text: str, language: str, url: str, timeout_value: int=5) -> None:
         self.url = url
-        self.timeout_value = timeout_value
+        self.timeout_value = timeout_value * 1000
         super().__init__(text, language)
 
     def generate_data(self) -> None:

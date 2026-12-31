@@ -10,13 +10,16 @@ import glob
 from Validation.Error import error
 
 
+
 class FileInputChannel:
-    def __init__(self, source: str, _id: str):
+    def __init__(self, source: str, _id: str, timeout_value: int=20):
         self.source = Path(os.path.join(SRC_DIR, source))
         self._id = _id
+        self.timeout_value = timeout_value
 
     def get_content(self) -> dict:
         try:
+            start_time = time.time()
             current_attr = "language"
             run_file = None
 
@@ -25,11 +28,18 @@ class FileInputChannel:
                 time.sleep(1)
                 dir_exists = os.path.exists(self.source)
 
+                if (time.time()-start_time) > self.timeout_value:
+                    raise TimeoutError(f"Wait exceeded {self.timeout_value} seconds.")
+
             file_convention = f"*_{self._id}.json"
             while not run_file:
+                time.sleep(1)
                 files = glob.glob(os.path.join(self.source, file_convention))
                 if files:
                     run_file = files[0]
+
+                if (time.time()-start_time) > self.timeout_value:
+                    raise TimeoutError(f"Wait exceeded {self.timeout_value} seconds.")
 
             with open(run_file, "r", encoding="utf-8") as f:
                 content = json.load(f)

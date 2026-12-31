@@ -37,8 +37,8 @@ class TranslationService:
                 {
                     "role": "user",
                     "content": f"""Your task is to translate the following text as precisely as possible from the source language into the target language. Provide only the translated text as output, no formatting or explanations!:
-            {content["language"]} => {content["text"]}
-            {self.target_language} => """
+{content["language"]} => {content["text"]}
+{self.target_language} => """
                 }
             ]
 

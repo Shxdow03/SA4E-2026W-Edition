@@ -4,14 +4,16 @@ from Validation.Validation import Content, Validation
 import json
 
 class ZeroMQInputChannel:
-    def __init__(self, source: str):
+    def __init__(self, source: str, timeout_value: int=20):
         self.source = source
+        self.timeout_value = timeout_value * 1000
 
     def get_content(self) -> dict:
         try:
             current_attr = "language"
             context = zmq.Context()
             pull = context.socket(zmq.PULL)
+            pull.setsockopt(zmq.RCVTIMEO, self.timeout_value)
             pull.connect(self.source)
             content = pull.recv_json()
             Content.model_validate_json(json.dumps(content))

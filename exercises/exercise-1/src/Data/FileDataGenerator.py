@@ -17,6 +17,7 @@ class FileDataGenerator(DataGenerator):
 
     def generate_data(self) -> None:
         try:
+            _uuid = None
             if not os.path.exists(self.path):
                 os.makedirs(self.path)
             content = self.get_content()
@@ -32,11 +33,12 @@ class FileDataGenerator(DataGenerator):
 
         except Exception as e:
             params = {}
-            file_convention = f"{_uuid}*"
-            target_files = glob.glob(os.path.join(self.path, file_convention))
-            for file in target_files:
-                print(f"An error occured while trying to process the file with id {_uuid}.")
-                print(f"Deleting {file} from target directory...")
-                os.remove(file)
+            if _uuid:
+                file_convention = f"{_uuid}*"
+                target_files = glob.glob(os.path.join(self.path, file_convention))
+                for file in target_files:
+                    print(f"An error occured while trying to process the file with id {_uuid}.")
+                    print(f"Deleting {file} from target directory...")
+                    os.remove(file)
 
             error(type(e).__name__, str(e), __file__, **params)

@@ -33,9 +33,12 @@ def error(error_class: str, message: str, error_file: str, **parameters):
                 print("Provided API key is an empty/illegal value.")
             case "UnauthorizedResponseError":
                 print("Failure to access OpenRouter with provided API key.")
+            case "TimeoutError":
+                print("Aborting to avoid infinite loop.")
             case _:
                 print(f"Not identified error type {error_class} has occured.")
     finally:
         print(f"Error: {message}")
         print(f"Trace: Error occured in file {error_file}.")
+        print("\n")
         sys.exit(1)
