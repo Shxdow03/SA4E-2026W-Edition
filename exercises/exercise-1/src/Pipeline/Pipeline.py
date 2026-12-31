@@ -1,6 +1,6 @@
+import multiprocessing
 from Constants.constants import SRC_DIR
 import os
-from threading import Thread
 from Services import TranslationService
 from pathlib import Path
 from Validation.Error import error
@@ -21,9 +21,9 @@ class Pipeline:
 
     def run(self):
         try:
-            threads = [Thread(target=self.process, args=(ind, lang)) for ind, lang in enumerate(self.languages)]
-            for t in threads:
-                t.start()
+            procs = [multiprocessing.Process(target=self.process, args=(ind, lang)) for ind, lang in enumerate(self.languages)]
+            for proc in procs:
+                proc.start()
 
         except Exception as e:
             params = {}

@@ -27,7 +27,7 @@ def error(error_class: str, message: str, error_file: str, **parameters):
                 print(json.dumps(parameters['content'], indent=2, ensure_ascii=False))
                 print("=" * 20)
             case "ResponseError":
-                print("Failure to access Ollama with provided API key.")
+                print("Ollama responded with an error to the request.")
             case "TooManyRequestsResponseError":
                 print("Upstream provider of OpenRouter reported that model is not reachable.")
             case "LocalProtocolError":

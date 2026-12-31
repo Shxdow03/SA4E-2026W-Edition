@@ -1,7 +1,7 @@
 import importlib
+import multiprocessing
 from pathlib import Path
 from dotenv import load_dotenv
-from threading import Thread
 from Composites.DataGenerator import DataGenerator
 from Composites.LLMProxy import LLMProxy
 from Composites.InputChannel import InputChannel
@@ -61,8 +61,8 @@ class TranslationService:
 
     def run(self):
         if self.data_generator:
-            thread = Thread(target=self.data_generator.generate_data)
-            thread.start()
+            proc = multiprocessing.Process(target=self.data_generator.generate_data)
+            proc.start()
 
         content = self.input_channel.get_content()
         response = self.process(content)
@@ -99,8 +99,8 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
         output_channel = current_class(**config["output"]["parameters"])
 
         data_channel = None
+        current_entity = "Data Channel"
         if config["data"].get("generate_data", False): # Defaulting to no data generation
-            current_entity = "Data Channel"
             current_component = config["data"]["component"]
             data_module = importlib.import_module(f"Data.{current_component}")
             data_class = getattr(data_module, current_component)

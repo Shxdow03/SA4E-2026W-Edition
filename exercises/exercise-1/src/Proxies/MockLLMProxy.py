@@ -21,7 +21,4 @@ class MockLLMProxy:
         print("Used Client: ", client)
         print("Chosen attributes:")
         print(json.dumps(self.__dict__, indent=4, ensure_ascii=False))
-        extracted_passage = messages[0]["content"].split("=>")[-2].split("\n")
-        text_to_translate = extracted_passage[0].strip()
-        target_language = extracted_passage[1].strip()
-        return f"[MOCK TRANSLATION ({target_language})]: {text_to_translate}"
+        return f"[MOCK TRANSLATION]: {messages[0]['content']}"
