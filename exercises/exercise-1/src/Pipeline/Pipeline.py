@@ -3,6 +3,8 @@ import os
 from threading import Thread
 from Services import TranslationService
 from pathlib import Path
+from Validation.Error import error
+import multiprocessing
 
 class Pipeline:
     def __init__(self, config_dir, *langs):
@@ -18,9 +20,20 @@ class Pipeline:
             translation_service.run()
 
     def run(self):
-        threads = [Thread(target=self.process, args=(ind, lang)) for ind, lang in enumerate(self.languages)]
-        for t in threads:
-            t.start()
+        try:
+            procs = [multiprocessing.Process(target=self.process, args=(ind, lang)) for ind, lang in enumerate(self.languages)]
+            for proc in procs:
+                proc.start()
+            """
+            threads = [Thread(target=self.process, args=(ind, lang)) for ind, lang in enumerate(self.languages)]
+            for t in threads:
+                t.start()
+            """
+        except Exception as e:
+            params = {}
+            for proc in procs:
+                proc.terminate()
+            error(type(e).__name__, str(e), __file__, **params)
 
 
 def experiment():

@@ -32,6 +32,4 @@ class OllamaProxy:
             options={"temperature": self.temperature}
         )
 
-        return response["message"]["content"]
-
-
+        return str(response["message"]["content"])

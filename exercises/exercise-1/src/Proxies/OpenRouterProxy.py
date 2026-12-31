@@ -25,6 +25,5 @@ class OpenRouterProxy:
                 stream=False,
                 temperature=self.temperature
             )
+
         return str(response.choices[0].message.content)
-
-

@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from Validation.validate_langcode import validate_langcode
 import uuid
 
 class DataGenerator(ABC):
@@ -8,17 +7,13 @@ class DataGenerator(ABC):
         self.language = language
 
     def get_content(self) -> dict:
-        valid_tag = validate_langcode(self.language)
-        if valid_tag:
-            _id = uuid.uuid4()
-            content = {
-                "id": str(_id),
-                "language": self.language,
-                "text": self.text,
-            }
-            return content
-        else:
-            raise ValueError("Provided Language tag is not valid.")
+        _id = uuid.uuid4()
+        content = {
+            "id": str(_id),
+            "language": self.language,
+            "text": self.text,
+        }
+        return content
 
     @abstractmethod
     def generate_data(self) -> None:

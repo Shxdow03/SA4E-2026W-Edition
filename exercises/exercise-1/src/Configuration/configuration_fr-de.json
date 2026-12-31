@@ -14,7 +14,7 @@
     "component": "FileOutputChannel",
     "parameters": {
       "target": "Data/Output/Experiment/",
-      "_id": "Exp7"
+      "_id": "Exp"
     }
   },
   "llm": {

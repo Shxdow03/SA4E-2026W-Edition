@@ -7,14 +7,14 @@
       "text": "Da wird ja der Hund in der Pfanne verrückt.",
       "language": "de",
       "path": "Data/Input/Experiment/",
-      "_id": "Exp7"
+      "_id": "Exp"
     }
   },
   "input": {
     "component": "FileInputChannel",
     "parameters": {
       "source": "Data/Input/Experiment/",
-      "_id": "Exp7"
+      "_id": "Exp"
     }
   },
   "output": {

@@ -6,13 +6,15 @@
     "parameters": {
       "text": "Wer zuletzt lacht, lacht am besten.",
       "language": "de",
-      "path": "Data/Input/"
+      "path": "Data/Input/",
+      "_id": "Test"
     }
   },
   "input": {
     "component": "FileInputChannel",
     "parameters": {
-      "source": "Data/Input/"
+      "source": "Data/Input/",
+      "_id": "Test"
     }
   },
   "output": {

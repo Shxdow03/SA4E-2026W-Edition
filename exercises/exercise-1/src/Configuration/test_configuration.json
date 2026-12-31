@@ -1,0 +1,29 @@
+{
+  "targetLanguage": "en",
+  "data": {
+    "generate_data": true,
+    "component": "FileDataGenerator",
+    "parameters": {
+      "text": "Wer zuletzt lacht, lacht am besten.",
+      "language": "de",
+      "path": "Data/Input/",
+      "_id": "____"
+    }
+  },
+  "input": {
+    "component": "FileInputChannel",
+    "parameters": {
+      "source": "Data/Input/",
+      "_id": "____"
+    }
+  },
+  "output": {
+    "component": "ZeroMQOutputChannel",
+    "parameters": {
+      "target": "tcp://localhost:5570"
+    }
+  },
+  "llm": {
+    "component": "OllamaProxy"
+  }
+}
