@@ -4,8 +4,10 @@ import os
 from Constants.constants import SRC_DIR
 import glob
 from Validation.Error import error
-from Validation.Validation import Content
+from Validation.Validation import Content, Validation
 import uuid
+import argparse
+import sys
 
 
 class FileDataGenerator:
@@ -48,6 +50,10 @@ class FileDataGenerator:
                 os.path.join(self.path, f"{_uuid}-{self.language}_{self._id}.tmp"),
                 os.path.join(self.path, f"{_uuid}-{self.language}_{self._id}.json")
             )
+            print("Generator wrote data successfully!", flush=True)
+            print("=" * 20, flush=True)
+            print(json.dumps(content, indent=4, ensure_ascii=False), flush=True)
+            print("=" * 20, flush=True)
 
         except Exception as e:
             params = {}
@@ -55,3 +61,31 @@ class FileDataGenerator:
                 self.cleanup(**content)
 
             error(type(e).__name__, str(e), __file__, **params)
+
+
+def main():
+    try:
+        parser = argparse.ArgumentParser(
+            prog='FileDataGenerator',
+            description='Generates json input in the form of files'
+        )
+        parser.add_argument('-p', '--path', required=True, help="Source for the configured input channel")
+        parser.add_argument('-i', '--id', required=True, help="Domain to check for integrity")
+        parser.add_argument('-l', '--language', required=True, help="BCP 47 language tag")
+        parser.add_argument('-t', '--text', required=True, help="Text to translate")
+        args = parser.parse_args()
+
+        if not args.text.strip():
+            parser.error("Text cannot be empty.")
+        if not Validation.validate_langcode(args.language):
+            parser.error("Language code must be in BCP 47 language tag")
+
+        file_data_generator = FileDataGenerator(args.text, args.language, args.path, args.id)
+        file_data_generator.generate_data()
+
+    except Exception as e:
+        error(type(e).__name__, str(e), __file__)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,6 @@
 import importlib
 import multiprocessing
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 from Composites.DataGenerator import DataGenerator
@@ -8,14 +9,11 @@ from Composites.InputChannel import InputChannel
 from Composites.OutputChannel import OutputChannel
 import json
 import os
-import glob
 from typing import Optional
-from Constants.constants import SRC_DIR, INPUT_DIR
+from Constants.constants import SRC_DIR
 from Validation.Error import error
 import inspect
-
 from Validation.Validation import Validation
-
 load_dotenv(os.path.join(SRC_DIR, ".env"))
 
 
@@ -54,7 +52,7 @@ class TranslationService:
             valid_text = Validation.validate_content(response_object["text"])
             if not valid_text:
                 raise ValueError(
-                    f"""Given Text doesn't contain valid text: {content["text"]}"""
+                    f"""Given Text doesn't contain valid text: {response_object["text"]}"""
                 )
 
             return response_object
@@ -65,20 +63,29 @@ class TranslationService:
                 params["attribute"] = "text"
             error(type(e).__name__, str(e), inspect.getfile(self.llm_proxy.__class__), **params)
 
-    def run(self):
+    def run(self, endless: bool):
         if self.data_generator:
             proc = multiprocessing.Process(target=self.data_generator.generate_data)
             proc.start()
-        content = self.input_channel.get_content()
-        try:
-            response = self.process(content)
-            self.output_channel.post_content(response)
-        except SystemExit:
-            self.input_channel.cleanup()
-            raise
+        if endless:
+            while True:
+                try:
+                    content = self.input_channel.get_content()
+                    response = self.process(content)
+                    self.output_channel.post_content(response)
+                except SystemExit:
+                    self.input_channel.cleanup()
+        else:
+            try:
+                content = self.input_channel.get_content()
+                response = self.process(content)
+                self.output_channel.post_content(response)
+            except SystemExit:
+                self.input_channel.cleanup()
+                raise
 
 
-def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputChannel, OutputChannel, str, Optional[DataGenerator]]:
+def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputChannel, OutputChannel, str, bool, Optional[DataGenerator]]:
     if not config_path:
         config_path = os.getenv("CONFIG_PATH", os.path.join(SRC_DIR, "Configuration", "configuration.json"))
     try:
@@ -110,7 +117,9 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
         current_entity = "Target Language"
         valid_tag = Validation.validate_langcode(config["targetLanguage"])
         if not valid_tag:
-            raise ValueError("Provided target language is not valid according to BCP 47.")
+            raise ValueError("Provided target language is not valid according to BCP 47.", flush=True)
+
+        endless = config.get("endless", False)
 
         data_channel = None
         current_entity = "Data Channel"
@@ -121,7 +130,7 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
             current_class = data_class
             data_channel = current_class(**config["data"]["parameters"])
 
-        return llm_proxy, input_channel, output_channel, config["targetLanguage"], data_channel
+        return llm_proxy, input_channel, output_channel, config["targetLanguage"], endless, data_channel
 
     except Exception as e:
         params = {}
@@ -137,11 +146,15 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
         error(type(e).__name__, str(e), __file__, **params)
 
 
-def test():
-    llm_proxy, input_channel, output_channel, target_language, data_channel = composition()
-    translation_service = TranslationService(llm_proxy, input_channel, output_channel, data_channel, target_language)
-    translation_service.run()
+def run_service():
+    try:
+        llm_proxy, input_channel, output_channel, target_language, endless, data_channel = composition()
+        translation_service = TranslationService(llm_proxy, input_channel, output_channel, data_channel, target_language)
+        translation_service.run(endless)
+    except KeyboardInterrupt:
+        print("Finished with Keyboard Interrupt.", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    test()
+    run_service()

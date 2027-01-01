@@ -1,7 +1,7 @@
 import os
 import json
 from Validation.Validation import Content, Validation
-from Constants.constants import SRC_DIR, OUTPUT_DIR, INPUT_DIR, INPUT_EXPERIMENT_DIR, OUTPUT_EXPERIMENT_DIR
+from Constants.constants import SRC_DIR
 import time
 import shutil
 from pathlib import Path
@@ -10,7 +10,7 @@ from Validation.Error import error
 
 
 class FileInputChannel:
-    def __init__(self, source: str, _id: str, timeout_value: int=20):
+    def __init__(self, source: str, _id: str, timeout_value: int | None=None):
         self.source = Path(os.path.join(SRC_DIR, source))
         self._id = _id
         self.timeout_value = timeout_value
@@ -34,7 +34,7 @@ class FileInputChannel:
                 time.sleep(1)
                 dir_exists = os.path.exists(self.source)
 
-                if (time.time()-start_time) > self.timeout_value:
+                if self.timeout_value and (time.time()-start_time) > self.timeout_value:
                     raise TimeoutError(f"Wait exceeded {self.timeout_value} seconds.")
 
             file_convention = f"*_{self._id}.json"
@@ -45,7 +45,7 @@ class FileInputChannel:
                     run_file = files[0]
                     self._current_file = run_file
 
-                if (time.time()-start_time) > self.timeout_value:
+                if self.timeout_value and (time.time()-start_time) > self.timeout_value:
                     raise TimeoutError(f"Wait exceeded {self.timeout_value} seconds.")
 
             with open(run_file, "r", encoding="utf-8") as f:
@@ -69,8 +69,8 @@ class FileInputChannel:
             if not valid_id:
                 raise ValueError(f"Given ID is no UUID of version4: {content["id"]}")
 
-            if self.source not in [INPUT_DIR, OUTPUT_DIR, INPUT_EXPERIMENT_DIR, OUTPUT_EXPERIMENT_DIR]:
-                shutil.rmtree(self.source)
+            shutil.move(run_file, os.path.join(SRC_DIR, "Data", "Input", "Archive"))
+            self._current_file = None
 
             return content
 

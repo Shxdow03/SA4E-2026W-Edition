@@ -1,13 +1,12 @@
 import zmq
 import json
-from pydantic import ValidationError
 from Validation.Error import error
 
 
 class ZeroMQOutputChannel:
-    def __init__(self, target: str, timeout_value: int=5):
+    def __init__(self, target: str, timeout_value: int | None=None):
         self.target = target
-        self.timeout_value = timeout_value * 1000
+        self.timeout_value = -1 if not timeout_value else timeout_value * 1000
 
     def post_content(self, content: dict) -> None:
         try:
@@ -16,10 +15,10 @@ class ZeroMQOutputChannel:
             push.setsockopt(zmq.SNDTIMEO, self.timeout_value)
             push.bind(self.target)
             push.send_json(content)
-            print("Sent data successfully!")
-            print("="*20)
-            print(json.dumps(content, indent=4, ensure_ascii=False))
-            print("="*20)
+            print("Sent data successfully!", flush=True)
+            print("="*20, flush=True)
+            print(json.dumps(content, indent=4, ensure_ascii=False), flush=True)
+            print("="*20, flush=True)
             push.close()
 
         except Exception as e:

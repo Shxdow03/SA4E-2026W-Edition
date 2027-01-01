@@ -14,8 +14,8 @@ class FileOutputChannel:
         file_convention = f"{_uuid}*"
         target_files = glob.glob(os.path.join(self.target, file_convention))
         for file in target_files:
-            print(f"An error occured while trying to process the file with id {_uuid}.")
-            print(f"Deleting {file} from target directory...")
+            print(f"An error occured while trying to process the file with id {_uuid}.", flush=True)
+            print(f"Deleting {file} from target directory...", flush=True)
             os.remove(file)
 
     def post_content(self, content: dict) -> None:
@@ -34,6 +34,10 @@ class FileOutputChannel:
                 os.path.join(self.target, f"{_uuid}-{language_tag}_{self._id}.tmp"),
                 os.path.join(self.target, f"{_uuid}-{language_tag}_{self._id}.json")
             )
+            print("Wrote data successfully!", flush=True)
+            print("=" * 20, flush=True)
+            print(json.dumps(content, indent=4, ensure_ascii=False), flush=True)
+            print("=" * 20, flush=True)
 
         except Exception as e:
             params = {}

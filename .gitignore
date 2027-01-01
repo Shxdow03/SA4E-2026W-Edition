@@ -6,3 +6,4 @@ Thumbs.db
 *.log
 .idea/*
 exercises/exercise-1/src/*/__pycache__/
+exercises/exercise-1/src/Data/Input/Archive/*

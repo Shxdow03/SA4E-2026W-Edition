@@ -5,9 +5,10 @@ import json
 
 
 class ZeroMQInputChannel:
-    def __init__(self, source: str, timeout_value: int=20):
+    def __init__(self, source: str, timeout_value: int | None=None):
         self.source = source
-        self.timeout_value = timeout_value * 1000
+        self.timeout_value = -1 if not timeout_value else timeout_value
+        self._socket = None
 
     def cleanup(self) -> None:
         pass
@@ -15,11 +16,13 @@ class ZeroMQInputChannel:
     def get_content(self) -> dict:
         try:
             current_attr = "language"
-            context = zmq.Context()
-            pull = context.socket(zmq.PULL)
-            pull.setsockopt(zmq.RCVTIMEO, self.timeout_value)
-            pull.connect(self.source)
-            content = pull.recv_json()
+            if not self._socket:
+                context = zmq.Context()
+                self._socket = context.socket(zmq.PULL)
+                self._socket.setsockopt(zmq.RCVTIMEO, self.timeout_value)
+                self._socket.connect(self.source)
+
+            content = self._socket.recv_json()
             Content.model_validate_json(json.dumps(content))
 
             valid_tag = Validation.validate_langcode(content[current_attr])
@@ -38,7 +41,6 @@ class ZeroMQInputChannel:
             if not valid_id:
                 raise ValueError(f"Given ID is no UUID of version4: {content["id"]}")
 
-            pull.close()
             return content
 
         except Exception as e:

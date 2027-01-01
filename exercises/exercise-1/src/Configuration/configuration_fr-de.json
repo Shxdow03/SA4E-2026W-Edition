@@ -1,8 +1,6 @@
 {
   "targetLanguage": "de",
-  "data": {
-    "generate_data": false
-  },
+  "endless": true,
   "input": {
     "component": "FileInputChannel",
     "parameters": {

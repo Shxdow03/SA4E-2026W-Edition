@@ -1,15 +1,6 @@
 {
   "targetLanguage": "en",
-  "data": {
-    "generate_data": true,
-    "component": "FileDataGenerator",
-    "parameters": {
-      "text": "Da wird ja der Hund in der Pfanne verrückt.",
-      "language": "de",
-      "path": "Data/Input/Experiment/",
-      "_id": "Exp"
-    }
-  },
+  "endless": true,
   "input": {
     "component": "FileInputChannel",
     "parameters": {
