@@ -67,7 +67,11 @@ class FileInputChannel:
             current_attr = "id"
             valid_id = Validation.validate_uuid(content[current_attr])
             if not valid_id:
-                raise ValueError(f"Given ID is no UUID of version4: {content["id"]}")
+                raise ValueError(f"Given ID is no UUID: {content["id"]}")
+
+            archive_path = os.path.join(SRC_DIR, "Data", "Input", "Archive")
+            if not os.path.exists(archive_path):
+                os.makedirs(archive_path)
 
             shutil.move(run_file, os.path.join(SRC_DIR, "Data", "Input", "Archive"))
             self._current_file = None

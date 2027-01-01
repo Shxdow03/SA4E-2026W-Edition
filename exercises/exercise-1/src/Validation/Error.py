@@ -36,6 +36,12 @@ def error(error_class: str, message: str, error_file: str, **parameters):
                 print("Failure to access OpenRouter with provided API key.", flush=True)
             case "TimeoutError":
                 print("Aborting to avoid infinite loop.", flush=True)
+            case "NameError":
+                print("Accessed name is either not defined or not imported.", flush=True)
+            case "AttributeError":
+                print("Given object type doesn't have the used attribute/function.", flush=True)
+            case "ConnectionError":
+                print("Couldn't reach Ollama on the provided endpoint.", flush=True)
             case _:
                 print(f"Not identified error type {error_class} has occured.", flush=True)
 

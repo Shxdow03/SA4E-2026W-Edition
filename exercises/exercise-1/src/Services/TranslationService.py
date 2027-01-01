@@ -117,7 +117,7 @@ def composition(config_path: str | Path | None=None) -> tuple[LLMProxy, InputCha
         current_entity = "Target Language"
         valid_tag = Validation.validate_langcode(config["targetLanguage"])
         if not valid_tag:
-            raise ValueError("Provided target language is not valid according to BCP 47.", flush=True)
+            raise ValueError("Provided target language is not valid according to BCP 47.")
 
         endless = config.get("endless", False)
 

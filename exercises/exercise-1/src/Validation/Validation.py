@@ -27,7 +27,7 @@ class Validation:
     @staticmethod
     def validate_uuid(_uuid: str):
         try:
-            validated_uuid = uuid.UUID(_uuid, version=4)
+            validated_uuid = uuid.UUID(_uuid)
             return True
         except ValueError:
             return False

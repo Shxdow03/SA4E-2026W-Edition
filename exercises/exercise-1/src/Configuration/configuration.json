@@ -1,9 +1,9 @@
 {
   "targetLanguage": "en",
-  "endless": true,
+  "endless": false,
   "data": {
     "component": "FileDataGenerator",
-    "generate_data": false,
+    "generate_data": true,
     "parameters": {
       "text": "Der frühe Vogel fängt den Wurm.",
       "language": "de",
@@ -19,10 +19,10 @@
     }
   },
   "output": {
-    "component": "ZeroMQOutputChannel",
+    "component": "FileOutputChannel",
     "parameters": {
-      "timeout_value": 5,
-      "target": "tcp://127.0.0.1:5571"
+      "target": "Data/Output/",
+      "_id": "Exp"
     }
   },
   "llm": {
