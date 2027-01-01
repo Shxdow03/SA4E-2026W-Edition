@@ -7,7 +7,6 @@ from Validation.Error import error
 from Validation.Validation import Content, Validation
 import uuid
 import argparse
-import sys
 
 
 class FileDataGenerator:
@@ -69,18 +68,36 @@ def main():
             prog='FileDataGenerator',
             description='Generates json input in the form of files'
         )
-        parser.add_argument('-p', '--path', required=True, help="Source for the configured input channel")
-        parser.add_argument('-i', '--id', required=True, help="Domain to check for integrity")
-        parser.add_argument('-l', '--language', required=True, help="BCP 47 language tag")
-        parser.add_argument('-t', '--text', required=True, help="Text to translate")
+        parser.add_argument('-p', '--path', required=False, help="Source for the configured input channel")
+        parser.add_argument('-i', '--id', required=False, help="Domain to check for integrity")
+        parser.add_argument('-l', '--language', required=False, help="BCP 47 language tag")
+        parser.add_argument('-t', '--text', required=False, help="Text to translate")
+        parser.add_argument('-f', '--file', required=False, help="File with config")
         args = parser.parse_args()
 
-        if not args.text.strip():
+        if not args.file:
+            if not args.path or not args.id or not args.language or not args.text:
+                parser.error("If no file is provided, every other argument must be provided.")
+            else:
+                text = args.text
+                language = args.language
+                _id = args.id
+                path = args.path
+        else:
+            with open(os.path.join(SRC_DIR, "Examples", args.file), "r", encoding="utf-8") as file:
+                content = json.load(file)
+            text = content["text"]
+            language = content["language"]
+            path = content["path"]
+            _id = content["id"]
+
+
+        if not text.strip():
             parser.error("Text cannot be empty.")
-        if not Validation.validate_langcode(args.language):
+        if not Validation.validate_langcode(language):
             parser.error("Language code must be in BCP 47 language tag")
 
-        file_data_generator = FileDataGenerator(args.text, args.language, args.path, args.id)
+        file_data_generator = FileDataGenerator(text, language, path, _id)
         file_data_generator.generate_data()
 
     except Exception as e:

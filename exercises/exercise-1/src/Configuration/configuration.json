@@ -2,18 +2,20 @@
   "targetLanguage": "en",
   "endless": true,
   "data": {
-    "component": "ZeroMQDataGenerator",
-    "generate_data": true,
+    "component": "FileDataGenerator",
+    "generate_data": false,
     "parameters": {
       "text": "Der frühe Vogel fängt den Wurm.",
       "language": "de",
-      "url": "tcp://127.0.0.1:5570"
+      "path": "Data/Input/",
+      "_id": "Exp"
     }
   },
   "input": {
-    "component": "ZeroMQInputChannel",
+    "component": "FileInputChannel",
     "parameters": {
-      "source": "tcp://localhost:5570"
+      "source": "Data/Input/",
+      "_id": "Exp"
     }
   },
   "output": {

@@ -4,7 +4,8 @@ from Validation.Error import error
 from Validation.Validation import Content, Validation
 import uuid
 import argparse
-
+import os
+from Constants.constants import SRC_DIR
 
 class ZeroMQDataGenerator:
     def __init__(self, text: str, language: str, url: str, timeout_value: int | None=None) -> None:
@@ -54,21 +55,38 @@ def main():
             description='Generates json input in the form of zeromq messages'
         )
         parser.add_argument('-T', '--timeout', required=False, help="Source for the configured input channel")
-        parser.add_argument('-u', '--url', required=True, help="Socket to connect to")
-        parser.add_argument('-l', '--language', required=True, help="BCP 47 language tag")
-        parser.add_argument('-t', '--text', required=True, help="Text to translate")
+        parser.add_argument('-u', '--url', required=False, help="Socket to connect to")
+        parser.add_argument('-l', '--language', required=False, help="BCP 47 language tag")
+        parser.add_argument('-t', '--text', required=False, help="Text to translate")
+        parser.add_argument('-f', '--file', required=False, help="File with config")
         args = parser.parse_args()
 
-        if not args.text.strip():
+        if not args.file:
+            if not args.url or not args.language or not args.text:
+                parser.error("If no file is provided, every other argument except 'timeout' must be provided.")
+            else:
+                text = args.text
+                language = args.language
+                url = args.url
+                timeout = args.timeout
+        else:
+            with open(os.path.join(SRC_DIR, "Examples", args.file), "r", encoding="utf-8") as file:
+                content = json.load(file)
+            text = content["text"]
+            language = content["language"]
+            url = content["url"]
+            timeout = content.get("timeout", None)
+
+        if not text.strip():
             parser.error("Text cannot be empty.")
-        if not Validation.validate_langcode(args.language):
+        if not Validation.validate_langcode(language):
             parser.error("Language code must be in BCP 47 language tag")
 
-        if args.timeout:
-            timeout = int(args.timeout)
-            zeromq_data_generator = ZeroMQDataGenerator(args.text, args.language, args.url, timeout)
+        if timeout:
+            int_timeout = int(timeout)
+            zeromq_data_generator = ZeroMQDataGenerator(text, language, url, int_timeout)
         else:
-            zeromq_data_generator = ZeroMQDataGenerator(args.text, args.language, args.url)
+            zeromq_data_generator = ZeroMQDataGenerator(text, language, url)
         zeromq_data_generator.generate_data()
 
     except Exception as e:

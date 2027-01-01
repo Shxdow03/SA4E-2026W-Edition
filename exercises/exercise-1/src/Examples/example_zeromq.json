@@ -1,0 +1,6 @@
+{
+  "url": "tcp://127.0.0.1:5570",
+  "language": "en",
+  "text": "The early bird catches the worm.",
+  "timeout": 2
+}
